@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sagar Classes — Only Commerce, Khar West Mumbai</title>
+<meta name="description" content="Sagar Classes, Khar West Mumbai — Commerce coaching for 9th, 10th, FYJC, SYJC, B.Com, BAF and BMS. Admissions open for 2026-27. Book a free 7-day demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --cream:      #E3D2A0;   /* rich aged parchment, not pale */
+    --paper:      #F3E7C8;   /* warm card paper */
+    --rule:       #A98F52;   /* deeper ledger rule lines, real contrast */
+    --navy:       #0A1A2F;   /* ink navy — headlines & dark sections */
+    --navy-2:     #142A47;
+    --ink:        #1B1409;   /* dark, high-contrast body text on paper */
+    --stamp:      #8A2318;   /* deep rubber-stamp red */
+    --stamp-dark: #6B1B12;
+    --gold:       #8A6614;   /* brass / seal gold, deeper */
+    --gold-light: #D9AE3F;
+    --cream-off:  #D3BD7E;
+
+    --serif: "Fraunces", Georgia, serif;
+    --sans:  "Source Sans 3", -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono:  "IBM Plex Mono", ui-monospace, monospace;
+
+    --container: 1160px;
+    --radius: 10px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *, *::before, *::after{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 12% -6%, rgba(255,255,255,.18), transparent 60%),
+      radial-gradient(ellipse 900px 600px at 100% 0%, rgba(0,0,0,.06), transparent 55%),
+      var(--cream);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+  }
+  /* fine paper-grain texture, applied globally but subtly */
+  body::before{
+    content:"";
+    position: fixed; inset:0; z-index: 0; pointer-events:none;
+    opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  header, .hero, section, footer{ position: relative; z-index: 1; }
+
+  h1,h2,h3,h4{ font-family: var(--serif); color: var(--navy); margin:0; font-weight:600; letter-spacing: -0.01em; }
+  p{ margin:0; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family: inherit; cursor:pointer; }
+  img,svg{ display:block; max-width:100%; }
+
+  :focus-visible{ outline: 2px solid var(--stamp); outline-offset: 3px; }
+
+  .container{ max-width: var(--container); margin: 0 auto; padding: 0 28px; }
+  @media (max-width: 560px){ .container{ padding: 0 18px; } }
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--stamp);
+    font-weight: 600;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width: 22px; height:1px; background: var(--stamp); display:inline-block;
+  }
+
+  section{ position: relative; }
+
+  /* reveal-on-scroll */
+  [data-reveal]{ opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  [data-reveal].is-visible{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){ [data-reveal]{ opacity:1; transform:none; } }
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding: 13px 26px;
+    font-family: var(--sans); font-weight:600; font-size: 15px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    transition: transform .2s var(--ease), background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary{ background: var(--stamp); color: var(--paper); }
+  .btn-primary:hover{ background: var(--stamp-dark); transform: translateY(-2px); }
+  .btn-ghost{ border-color: var(--navy); color: var(--navy); background: transparent; }
+  .btn-ghost:hover{ background: var(--navy); color: var(--cream); transform: translateY(-2px); }
+  .btn-light{ background: var(--cream); color: var(--navy); }
+  .btn-light:hover{ background: var(--paper); transform: translateY(-2px); }
+  .btn-sm{ padding: 9px 18px; font-size: 13.5px; }
+
+  /* ============ HEADER ============ */
+  header{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(237,230,211,.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav{ display:flex; align-items:center; justify-content: space-between; padding: 14px 20px; gap: 12px; position: relative; }
+  .brand{ display:flex; align-items:center; gap:10px; }
+  .brand-mark{ width:34px; height:34px; flex-shrink:0; }
+  .brand-text{ font-family: var(--serif); font-weight:700; font-size: 18px; color: var(--navy); line-height:1; }
+  .brand-sub{ font-family: var(--mono); font-size:10px; letter-spacing:.1em; color: var(--gold); text-transform:uppercase; }
+  .nav-links{ display:flex; align-items:center; gap: 28px; }
+  .nav-links a{ font-size: 14.5px; font-weight:600; color: var(--navy); position:relative; padding: 4px 0; }
+  .nav-links a::after{ content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--stamp); transform: scaleX(0); transform-origin:left; transition: transform .25s var(--ease); }
+  .nav-links a:hover::after{ transform: scaleX(1); }
+  .nav-cta{ display:flex; align-items:center; gap:14px; }
+  .nav-toggle{
+    display:none; background:none; border: 1.5px solid var(--rule); border-radius: 8px;
+    width: 42px; height: 42px; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .nav-toggle svg{ width:20px; height:20px; color: var(--navy); }
+  .nav-toggle .icon-close{ display:none; }
+  .nav-toggle[aria-expanded="true"] .icon-open{ display:none; }
+  .nav-toggle[aria-expanded="true"] .icon-close{ display:block; }
+
+  @media (max-width: 900px){
+    .nav-cta .btn-ghost{ display:none; }
+    .nav-toggle{ display:flex; }
+    .nav-links{
+      display: flex; flex-direction: column; align-items: stretch; gap: 0;
+      position: absolute; top: 100%; left:0; right:0;
+      background: var(--paper); border-bottom: 1px solid var(--rule);
+      box-shadow: 0 20px 40px -20px rgba(10,26,47,.35);
+      max-height: 0; overflow: hidden;
+      transition: max-height .35s var(--ease);
+    }
+    .nav-links.open{ max-height: 420px; }
+    .nav-links a{ padding: 16px 24px; border-bottom: 1px dotted var(--rule); font-size: 16px; }
+    .nav-links a::after{ display:none; }
+  }
+
+  /* ============ HERO ============ */
+  .hero{ padding: 76px 0 60px; overflow:hidden; }
+  @media (max-width: 560px){ .hero{ padding: 40px 0 40px; } }
+  .hero-grid{ display:grid; grid-template-columns: 1.05fr .95fr; gap: 60px; align-items:center; }
+  @media (max-width: 900px){ .hero-grid{ grid-template-columns: 1fr; gap:44px; } }
+
+  .hero h1{ font-size: clamp(38px, 5.4vw, 62px); line-height: 1.03; margin: 18px 0 20px; }
+  .hero h1 em{ font-style: normal; color: var(--stamp); }
+  .hero p.lead{ font-size: 17.5px; max-width: 480px; color: #3a3327; margin-bottom: 30px; }
+  .hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+  /* admission ledger card — signature element */
+  .ledger-card{
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: 0 30px 60px -20px rgba(16,35,63,.35);
+    padding: 30px 30px 26px;
+    transform: rotate(1.4deg);
+    transition: transform .5s var(--ease);
+    position: relative;
+  }
+  .ledger-card:hover{ transform: rotate(0deg) translateY(-4px); }
+  .ledger-card::before{
+    content:"";
+    position:absolute; inset: 14px;
+    border: 1px dashed var(--rule);
+    border-radius: 6px;
+    pointer-events:none;
+  }
+  .ledger-head{ display:flex; justify-content: space-between; align-items:flex-start; margin-bottom: 18px; }
+  .ledger-head .lh-title{ font-family: var(--mono); font-size: 11px; letter-spacing:.14em; text-transform:uppercase; color: var(--navy); font-weight:600; }
+  .ledger-head .lh-title span{ display:block; font-family: var(--serif); font-size: 22px; text-transform:none; letter-spacing:0; margin-top:4px; }
+  .ledger-year{ font-family: var(--mono); font-size: 12px; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 4px 12px; }
+
+  .ledger-rows{ border-top: 1px solid var(--rule); }
+  .ledger-row{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 12px 2px;
+    border-bottom: 1px dotted var(--rule);
+    font-family: var(--mono); font-size: 13.5px;
+  }
+  .ledger-row .lr-name{ display:flex; align-items:center; gap:10px; color: var(--ink); font-weight:500; }
+  .ledger-row .lr-name svg{ width:16px; height:16px; color: var(--stamp); flex-shrink:0; }
+  .ledger-row .lr-tag{ color: var(--gold); font-size:11px; letter-spacing:.06em; }
+
+  .stamp-wrap{ display:flex; justify-content:center; margin-top: 22px; }
+  .stamp{
+    width: 118px; height: 118px; border-radius: 50%;
+    border: 3px solid var(--stamp);
+    color: var(--stamp);
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    font-family: var(--mono); font-weight:700; font-size: 12.5px; letter-spacing:.06em; text-transform:uppercase;
+    transform: rotate(-11deg) scale(.86);
+    opacity: 0;
+    position:relative;
+  }
+  .stamp::before{ content:""; position:absolute; inset:8px; border: 1px solid var(--stamp); border-radius:50%; }
+  .stamp.stamp-in{ animation: stampIn .55s cubic-bezier(.34,1.56,.64,1) .5s forwards; }
+  @keyframes stampIn{
+    0%{ opacity:0; transform: rotate(-11deg) scale(1.7); }
+    60%{ opacity:1; transform: rotate(-11deg) scale(.82); }
+    100%{ opacity:1; transform: rotate(-11deg) scale(.86); }
+  }
+  @media (prefers-reduced-motion: reduce){ .stamp{ opacity:1; transform: rotate(-11deg) scale(.86); animation:none; } }
+
+  /* ============ TICKER ============ */
+  .ticker-band{ background: var(--navy); overflow:hidden; padding: 13px 0; border-top:1px solid var(--gold); border-bottom:1px solid var(--gold); }
+  .ticker-track{ display:flex; width: max-content; animation: tickerScroll 26s linear infinite; }
+  .ticker-track:hover{ animation-play-state: paused; }
+  .ticker-item{
+    display:flex; align-items:center; gap:12px;
+    font-family: var(--mono); font-size: 13px; letter-spacing:.05em; text-transform:uppercase;
+    color: var(--cream); white-space:nowrap; padding: 0 26px;
+  }
+  .ticker-item .dot{ width:5px; height:5px; border-radius:50%; background: var(--gold); }
+  @keyframes tickerScroll{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+
+  /* ============ SECTION HEADERS ============ */
+  .sec-head{ max-width: 640px; margin-bottom: 46px; }
+  .sec-head h2{ font-size: clamp(28px, 3.6vw, 40px); margin-top: 14px; line-height:1.12; }
+  .sec-head p{ margin-top: 14px; color:#3a3327; font-size:16px; }
+
+  section.pad{ padding: 88px 0; }
+  @media (max-width: 560px){ section.pad{ padding: 52px 0; } }
+
+  /* ============ WHY GRID ============ */
+  .why-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border:1px solid var(--rule); border-radius: var(--radius); overflow:hidden; }
+  @media (max-width: 900px){ .why-grid{ grid-template-columns: repeat(2,1fr); } }
+  @media (max-width: 560px){ .why-grid{ grid-template-columns: 1fr; } }
+  .why-card{ background: var(--paper); padding: 30px 26px; transition: background .25s var(--ease); }
+  .why-card:hover{ background: #FCFAF2; }
+  .why-num{ font-family: var(--mono); font-size:12px; color: var(--gold); letter-spacing:.08em; }
+  .why-card h4{ font-size: 18px; margin: 14px 0 8px; }
+  .why-card p{ font-size: 14.5px; color:#4a4234; }
+
+  /* ============ COURSES ============ */
+  .tabs{ display:flex; gap:10px; margin-bottom: 34px; flex-wrap:wrap; }
+  @media (max-width: 640px){
+    .tabs{ flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .tab-btn{ flex-shrink:0; }
+  }
+  .tab-btn{
+    font-family: var(--mono); font-size:13px; letter-spacing:.04em; text-transform:uppercase;
+    padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--rule);
+    background: transparent; color: var(--navy); font-weight:600;
+    transition: all .2s var(--ease);
+  }
+  .tab-btn[aria-selected="true"]{ background: var(--navy); border-color: var(--navy); color: var(--cream); }
+  .tab-panel{ display:none; }
+  .tab-panel.active{ display:block; }
+
+  .course-card{
+    background: var(--paper); border:1px solid var(--rule); border-radius: var(--radius);
+    padding: 38px; display:grid; grid-template-columns: 1fr 1fr; gap: 36px;
+    position:relative;
+  }
+  @media (max-width: 800px){ .course-card{ grid-template-columns:1fr; padding: 28px; } }
+  .course-badge{
+    position:absolute; top: -14px; right: 28px;
+    background: var(--stamp); color: var(--paper);
+    font-family: var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+    padding: 7px 16px; border-radius: 999px; font-weight:600;
+    box-shadow: 0 6px 16px rgba(161,51,40,.35);
+  }
+  .course-col h4{ font-family: var(--mono); font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color: var(--gold); margin-bottom:12px; font-weight:600; }
+  .course-col .cc-title{ font-family: var(--serif); font-size: 22px; color: var(--navy); margin-bottom:12px; display:block; }
+  .course-col p{ color:#3a3327; font-size:15px; }
+  .course-divider{ display:none; }
+  .course-subjects{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .subject-chip{ font-family: var(--mono); font-size:12px; border:1px solid var(--rule); border-radius:6px; padding:5px 11px; color:var(--ink); }
+  .course-foot{ grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-top: 4px; padding-top: 24px; border-top: 1px dotted var(--rule); }
+  .course-foot .cf-note{ font-size: 13.5px; color: var(--gold); font-family: var(--mono); }
+
+  /* ============ DEMO BANNER ============ */
+  .demo-band{ background: var(--navy); color: var(--cream); padding: 84px 0; overflow:hidden; position:relative; }
+  .demo-band::before{
+    content:""; position:absolute; inset:0;
+    background-image: repeating-linear-gradient(transparent, transparent 27px, rgba(212,182,92,.07) 28px);
+    pointer-events:none;
+  }
+  .demo-grid{ display:grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items:center; position:relative; }
+  @media (max-width: 800px){ .demo-grid{ grid-template-columns: 1fr; text-align:center; justify-items:center; } }
+  .demo-stamp{
+    width: 132px; height:132px; border-radius:50%; border: 3px solid var(--gold-light);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family: var(--mono); color: var(--gold-light); flex-shrink:0;
+    transform: rotate(-8deg);
+  }
+  .demo-stamp b{ font-size: 30px; line-height:1; font-family: var(--serif); color: var(--cream); }
+  .demo-stamp span{ font-size:11px; letter-spacing:.12em; margin-top:4px; }
+  .demo-band h3{ color: var(--cream); font-size: clamp(24px, 3.2vw, 34px); line-height:1.2; }
+  .demo-band p{ color: #C9C2AC; margin-top: 12px; max-width: 460px; font-size:15.5px; }
+
+  /* ============ VISIT ============ */
+  .visit-grid{ display:grid; grid-template-columns: .85fr 1.15fr; gap: 30px; align-items:stretch; }
+  @media (max-width: 860px){
+    .visit-grid{ grid-template-columns: 1fr; }
+    .visit-grid{ display:flex; flex-direction: column-reverse; } /* map first on mobile — most-used action */
+  }
+  .visit-card{ background: var(--paper); border:1.5px solid var(--rule); border-radius: var(--radius); padding: 30px; box-shadow: 0 14px 30px -18px rgba(10,26,47,.3); }
+  .visit-card address{ font-style:normal; font-size: 16px; line-height:1.75; color: var(--ink); margin: 16px 0 24px; }
+  .visit-card address b{ display:block; font-family: var(--serif); font-size:19px; color:var(--navy); margin-bottom:6px; }
+
+  .map-frame{
+    position: relative;
+    border: 8px solid var(--paper);
+    outline: 1.5px solid var(--rule);
+    border-radius: 6px; overflow:hidden;
+    min-height: 380px;
+    box-shadow: 0 24px 50px -22px rgba(10,26,47,.4);
+  }
+  .map-frame iframe{ width:100%; height:100%; min-height:380px; border:0; filter: sepia(16%) saturate(92%) contrast(1.02); display:block; }
+  .map-tag{
+    position:absolute; top:14px; left:14px; z-index:2;
+    background: var(--navy); color: var(--cream);
+    font-family: var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    padding: 7px 14px; border-radius: 999px; box-shadow: 0 6px 14px rgba(0,0,0,.25);
+  }
+  @media (max-width: 860px){
+    .map-frame, .map-frame iframe{ min-height: 320px; }
+  }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+  @media (max-width: 900px){ .contact-grid{ grid-template-columns:1fr; } }
+  .contact-cards{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px){ .contact-cards{ grid-template-columns:1fr; } }
+  .c-card{ background: var(--paper); border:1px solid var(--rule); border-radius: var(--radius); padding: 22px; transition: transform .2s var(--ease), border-color .2s; }
+  .c-card:hover{ transform: translateY(-3px); border-color: var(--gold); }
+  .c-card svg{ width:22px; height:22px; color: var(--stamp); margin-bottom: 12px; }
+  .c-card .c-label{ font-family: var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color: var(--gold); }
+  .c-card .c-value{ font-size: 15.5px; font-weight:600; color: var(--navy); margin-top:6px; word-break:break-word; }
+
+  .form-card{ background: var(--paper); border:1px solid var(--rule); border-radius: var(--radius); padding: 30px; }
+  .field{ margin-bottom: 18px; }
+  .field label{ display:block; font-family: var(--mono); font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color: var(--navy); margin-bottom:7px; font-weight:600; }
+  .field input, .field select, .field textarea{
+    width:100%; padding: 12px 14px; border:1px solid var(--rule); border-radius:7px;
+    background: var(--cream); font-family: var(--sans); font-size:14.5px; color: var(--ink);
+    transition: border-color .2s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color: var(--stamp); outline:none; }
+  .field textarea{ resize: vertical; min-height: 90px; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .form-row{ grid-template-columns:1fr; } }
+  .form-note{ font-size:12.5px; color:#6b6350; margin-top:10px; }
+
+  /* ============ FOOTER ============ */
+  footer{ background: var(--navy); color: #B9C2D6; padding: 56px 0 26px; margin-top: 20px; }
+  .foot-grid{ display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,.12); }
+  @media (max-width: 760px){ .foot-grid{ grid-template-columns:1fr; gap:28px; } }
+  .foot-grid h5{ font-family: var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color: var(--gold-light); margin-bottom:16px; }
+  .foot-brand .brand-text{ color: var(--cream); font-size:22px; }
+  .foot-brand p{ margin-top: 14px; font-size: 14.5px; line-height:1.7; max-width:340px; }
+  .foot-hindi{ font-family: var(--serif); font-size:16px; color: var(--gold-light); margin-top:12px; }
+  .foot-grid ul li{ margin-bottom:10px; font-size:14.5px; }
+  .foot-grid a:hover{ color: var(--cream); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; padding-top: 22px; flex-wrap:wrap; gap:10px; font-size:13px; color:#8792AB; }
+  .foot-social{ display:flex; gap:14px; }
+  .foot-social a{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; transition: background .2s, border-color .2s; }
+  .foot-social a:hover{ background: var(--stamp); border-color: var(--stamp); }
+  .foot-social svg{ width:16px; height:16px; }
+
+  /* ============ FLOATING ACTIONS ============ */
+  .fab-stack{
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 200;
+    display:flex; flex-direction: column; gap: 14px;
+  }
+  .fab{
+    width: 56px; height: 56px; border-radius: 50%;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 10px 26px -6px rgba(10,26,47,.5);
+    transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+    border: 2px solid rgba(255,255,255,.25);
+  }
+  .fab svg{ width: 26px; height: 26px; color: #fff; }
+  .fab:hover{ transform: translateY(-3px) scale(1.04); box-shadow: 0 16px 32px -8px rgba(10,26,47,.55); }
+  .fab-whatsapp{ background: #2FA845; }
+  .fab-call{ background: var(--stamp); }
+  @media (max-width: 560px){
+    .fab-stack{ right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); gap: 12px; }
+    .fab{ width: 52px; height: 52px; }
+    .fab svg{ width: 24px; height: 24px; }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header>
+    <nav class="nav container">
+      <a href="#" class="brand" aria-label="Sagar Classes home">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="19" stroke="#A13328" stroke-width="2"/>
+          <path d="M12 26V14l8 7 8-7v12" stroke="#10233F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>
+          <span class="brand-text">Sagar Classes</span><br>
+          <span class="brand-sub">Only Commerce</span>
+        </span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#why">Why Us</a>
+        <a href="#courses">Courses</a>
+        <a href="#demo">Free Demo</a>
+        <a href="#visit">Visit</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="tel:+918828285817" class="btn btn-ghost btn-sm">Call Us</a>
+        <a href="#contact" class="btn btn-primary btn-sm">Book Free Demo</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">
+        <svg class="icon-open" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div data-reveal>
+        <p class="eyebrow">Khar West, Mumbai · Est. 2014</p>
+        <h1>Right guidance.<br><em>Bright future.</em></h1>
+        <p class="lead">Sagar Classes is a Commerce-only coaching institute in Khar West — small batches, weekly tests, and a teacher who actually knows your child's name. From 9th standard all the way to your B.Com degree.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a free demo class</a>
+          <a href="https://wa.me/918828285817?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Sagar%20Classes" target="_blank" rel="noopener" class="btn btn-ghost">Chat on WhatsApp</a>
+        </div>
+      </div>
+
+      <div data-reveal>
+        <div class="ledger-card">
+          <div class="ledger-head">
+            <div class="lh-title">Admission Ledger<span>Only Commerce</span></div>
+            <div class="ledger-year">2026 – 27</div>
+          </div>
+          <div class="ledger-rows">
+            <div class="ledger-row">
+              <span class="lr-name"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Accounts</span>
+              <span class="lr-tag">CORE</span>
+            </div>
+            <div class="ledger-row">
+              <span class="lr-name"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Economics</span>
+              <span class="lr-tag">CORE</span>
+            </div>
+            <div class="ledger-row">
+              <span class="lr-name"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>OCM</span>
+              <span class="lr-tag">CORE</span>
+            </div>
+            <div class="ledger-row" style="border-bottom:none;">
+              <span class="lr-name"><svg viewBox="0 0 20 20" fill="none"><path d="M4 10l4 4 8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Secretarial Practice</span>
+              <span class="lr-tag">CORE</span>
+            </div>
+          </div>
+          <div class="stamp-wrap">
+            <div class="stamp" id="heroStamp">Admissions<br>Open</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TICKER ============ -->
+  <div class="ticker-band" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- ============ WHY US ============ -->
+  <section class="pad" id="why">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Why families choose us</p>
+        <h2>Every line here, we can back up in class.</h2>
+        <p>No exaggerated promises — just the habits that actually move Commerce results.</p>
+      </div>
+      <div class="why-grid" data-reveal>
+        <div class="why-card"><div class="why-num">Entry No. 01</div><h4>Expert Faculty</h4><p>Experienced teachers, dedicated to Commerce — and only Commerce.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 02</div><h4>Regular Tests</h4><p>Weekly tests and doubt-solving so small gaps never turn into big ones.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 03</div><h4>Personal Attention</h4><p>Small batches mean your child is a name, not a number in a room.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 04</div><h4>Concept-Based Learning</h4><p>We build strong basics first — results tend to follow on their own.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 05</div><h4>Result-Oriented Teaching</h4><p>Every lesson is planned around one goal: your child's success.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 06</div><h4>Small Batches</h4><p>Fewer students per batch means more attention for each one.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 07</div><h4>Performance Tracking</h4><p>Progress is checked regularly — and shared with you, not just filed away.</p></div>
+        <div class="why-card"><div class="why-num">Entry No. 08</div><h4>Discipline, Positively</h4><p>A classroom that takes learning seriously, and students kindly.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COURSES ============ -->
+  <section class="pad" id="courses" style="background:var(--cream-off);">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Choose your path</p>
+        <h2>One subject, every stage of it.</h2>
+        <p>From your first Commerce class to your final degree exam, all under one roof.</p>
+      </div>
+
+      <div data-reveal>
+        <div class="tabs" role="tablist" aria-label="Course sections">
+          <button class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-school" id="tab-school">School Section</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-college" id="tab-college">College Section</button>
+          <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-degree" id="tab-degree">Degree Section</button>
+        </div>
+
+        <div class="tab-panel active" id="panel-school" role="tabpanel" aria-labelledby="tab-school">
+          <div class="course-card">
+            <span class="course-badge">State Board</span>
+            <div class="course-col">
+              <h4>Dr. — what your child brings</h4>
+              <span class="cc-title">9th &amp; 10th Standard</span>
+              <p>Curiosity, consistency, and a willingness to ask "why" instead of just memorising "what."</p>
+            </div>
+            <div class="course-col">
+              <h4>Cr. — what we build</h4>
+              <span class="cc-title">A strong foundation</span>
+              <p>State Board syllabus, covered properly, with weekly practice so the basics actually stick before high school gets harder.</p>
+            </div>
+            <div class="course-foot">
+              <span class="cf-note">Small batches · Weekly tests</span>
+              <a href="#contact" class="btn btn-primary btn-sm">Ask about 9th–10th batches</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-college" role="tabpanel" aria-labelledby="tab-college">
+          <div class="course-card">
+            <span class="course-badge">FYJC Free</span>
+            <div class="course-col">
+              <h4>Dr. — what your child brings</h4>
+              <span class="cc-title">FYJC &amp; SYJC</span>
+              <p>A Commerce stream choice, and two years to actually get good at it — not just get through it.</p>
+              <div class="course-subjects">
+                <span class="subject-chip">Accounts</span>
+                <span class="subject-chip">Economics</span>
+                <span class="subject-chip">OCM</span>
+                <span class="subject-chip">Secretarial Practice</span>
+              </div>
+            </div>
+            <div class="course-col">
+              <h4>Cr. — what we build</h4>
+              <span class="cc-title">11th &amp; 12th, Only Commerce</span>
+              <p>Focused teaching for both years, with FYJC offered completely free — one less thing for you to plan around.</p>
+            </div>
+            <div class="course-foot">
+              <span class="cf-note">FYJC — 100% free education</span>
+              <a href="#contact" class="btn btn-primary btn-sm">Reserve a FYJC seat</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-degree" role="tabpanel" aria-labelledby="tab-degree">
+          <div class="course-card">
+            <span class="course-badge">All Years</span>
+            <div class="course-col">
+              <h4>Dr. — what your effort brings</h4>
+              <span class="cc-title">B.Com · BAF · BMS</span>
+              <p>You're already committed to a Commerce degree — the goal now is a career, not just a certificate.</p>
+            </div>
+            <div class="course-col">
+              <h4>Cr. — what we build</h4>
+              <span class="cc-title">Career-focused coaching, every year</span>
+              <p>Support across all years of B.Com, BAF and BMS, kept entirely within Commerce so nothing feels generic.</p>
+            </div>
+            <div class="course-foot">
+              <span class="cf-note">B.Com · BAF · BMS — all years</span>
+              <a href="#contact" class="btn btn-primary btn-sm">Ask about degree batches</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEMO BANNER ============ -->
+  <section class="demo-band" id="demo">
+    <div class="container demo-grid" data-reveal>
+      <div class="demo-stamp"><b>7</b><span>Days Free</span></div>
+      <div>
+        <h3>Come. Try a class. See if it fits.</h3>
+        <p>No pressure and no fine print — seven days of real classes, on us. If Sagar Classes isn't right for your child, you'll know within a week. And your first installment comes with a 25% discount either way.</p>
+      </div>
+      <a href="#contact" class="btn btn-light">Claim your free week</a>
+    </div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="pad" id="visit">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Visit us</p>
+        <h2>Find us in Khar Road East.</h2>
+      </div>
+      <div class="visit-grid" data-reveal>
+        <div class="visit-card">
+          <p class="eyebrow" style="margin-bottom:0;">Address</p>
+          <address>
+            <b>Sagar Classes</b>
+            Opp. Pooja Beauty Parlour, Near Anuyog School,<br>
+            Adarsha Lane, Khar Road East,<br>
+            Mumbai – 400051
+          </address>
+          <a href="https://www.google.com/maps/search/?api=1&query=Adarsha+Lane+Khar+Road+East+Mumbai+400051" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Get directions</a>
+        </div>
+        <div class="map-frame">
+          <span class="map-tag">📍 Khar Road East</span>
+          <iframe
+            src="https://maps.google.com/maps?q=Adarsha%20Lane%2C%20Khar%20Road%20East%2C%20Mumbai%20400051&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Map to Sagar Classes, Khar Road East, Mumbai">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="pad" id="contact" style="background:var(--cream-off);">
+    <div class="container">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Get in touch</p>
+        <h2>Questions? We'll answer them today.</h2>
+      </div>
+
+      <div class="contact-grid" data-reveal>
+        <div>
+          <div class="contact-cards">
+            <a class="c-card" href="tel:+918828285817">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h3l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v3a2 2 0 01-2 2C9.5 20 4 14.5 4 7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <div class="c-label">Call</div>
+              <div class="c-value">088282 85817</div>
+            </a>
+            <a class="c-card" href="https://wa.me/918828285817" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4.6A8 8 0 1112 20a8 8 0 01-4.6-1.3L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <div class="c-label">WhatsApp</div>
+              <div class="c-value">Message us</div>
+            </a>
+            <a class="c-card" href="mailto:rishikeshkadam06@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 6l8 7 8-7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              <div class="c-label">Email</div>
+              <div class="c-value">rishikeshkadam06@gmail.com</div>
+            </a>
+            <a class="c-card" href="https://instagram.com/sagarclass2014" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.4" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="1" fill="currentColor"/></svg>
+              <div class="c-label">Instagram</div>
+              <div class="c-value">@sagarclass2014</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="enquiryForm">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" required placeholder="e.g. Rohan Shah">
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="f-phone">Phone number</label>
+                <input id="f-phone" name="phone" type="tel" required placeholder="10-digit mobile number">
+              </div>
+              <div class="field">
+                <label for="f-course">Interested in</label>
+                <select id="f-course" name="course">
+                  <option>9th – 10th (School Section)</option>
+                  <option>FYJC – SYJC (College Section)</option>
+                  <option>B.Com / BAF / BMS (Degree Section)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-msg">Message</label>
+              <textarea id="f-msg" name="message" placeholder="Tell us a bit about your child's class and what you're looking for."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send enquiry</button>
+            <p class="form-note">This opens your email app with the details filled in — nothing is sent without you reviewing it first.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <span class="brand-text">Sagar Classes</span>
+          <p>Quality education and personal attention for Commerce students in Khar West, Mumbai — from 9th standard through your B.Com degree.</p>
+          <p class="foot-hindi">"जहाँ मेहनत को मिलती है सच्ची पहचान"</p>
+          <p style="font-size:13px;color:#8792AB;">— where hard work finds its true recognition.</p>
+        </div>
+        <div>
+          <h5>Quick Links</h5>
+          <ul>
+            <li><a href="#why">Why Us</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#demo">Free Demo</a></li>
+            <li><a href="#visit">Visit Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h5>Contact</h5>
+          <ul>
+            <li><a href="tel:+918828285817">088282 85817</a></li>
+            <li><a href="mailto:rishikeshkadam06@gmail.com">rishikeshkadam06@gmail.com</a></li>
+            <li><a href="https://instagram.com/sagarclass2014" target="_blank" rel="noopener">@sagarclass2014</a></li>
+            <li>Adarsha Lane, Khar Road East, Mumbai – 400051</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span id="foot-year">© 2026 Sagar Classes.</span>
+        <div class="foot-social">
+          <a href="https://instagram.com/sagarclass2014" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://wa.me/918828285817" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4.6A8 8 0 1112 20a8 8 0 01-4.6-1.3L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING ACTIONS ============ -->
+  <div class="fab-stack" aria-label="Quick contact">
+    <a href="tel:+918828285817" class="fab fab-call" aria-label="Call Sagar Classes">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M6 4h3l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v3a2 2 0 01-2 2C9.5 20 4 14.5 4 7a2 2 0 012-2z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="https://wa.me/918828285817?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20Sagar%20Classes" target="_blank" rel="noopener" class="fab fab-whatsapp" aria-label="Message Sagar Classes on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M4 20l1.3-4.6A8 8 0 1112 20a8 8 0 01-4.6-1.3L4 20z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+
+<script>
+  // Ticker content — built once, duplicated for seamless loop
+  (function(){
+    const items = [
+      "7 Days Free Demo Lectures",
+      "25% Off Your First Installment",
+      "FYJC is 100% Free",
+      "Admissions Open for 2026–27",
+      "Small Batches, Limited Seats"
+    ];
+    const track = document.getElementById('tickerTrack');
+    const html = items.map(t => `<span class="ticker-item"><span class="dot"></span>${t}</span>`).join('');
+    track.innerHTML = html + html; // duplicate for the -50% loop
+  })();
+
+  // Scroll reveal
+  (function(){
+    const items = document.querySelectorAll('[data-reveal]');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(el => el.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(el => io.observe(el));
+  })();
+
+  // Hero stamp animate-in on load
+  window.addEventListener('DOMContentLoaded', () => {
+    const stamp = document.getElementById('heroStamp');
+    if(stamp) stamp.classList.add('stamp-in');
+  });
+
+  // Mobile nav toggle
+  (function(){
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    if(!toggle || !links) return;
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+      toggle.setAttribute('aria-label','Open menu');
+    }));
+  })();
+
+  // Course tabs
+  (function(){
+    const tabs = document.querySelectorAll('.tab-btn');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected','false'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.setAttribute('aria-selected','true');
+        document.getElementById(tab.getAttribute('aria-controls')).classList.add('active');
+      });
+    });
+  })();
+
+  // Enquiry form -> mailto
+  document.getElementById('enquiryForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = this.name.value.trim();
+    const phone = this.phone.value.trim();
+    const course = this.course.value;
+    const message = this.message.value.trim();
+    const subject = encodeURIComponent(`Enquiry from ${name} — Sagar Classes website`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nPhone: ${phone}\nInterested in: ${course}\n\nMessage:\n${message || '(no message added)'}`
+    );
+    window.location.href = `mailto:rishikeshkadam06@gmail.com?subject=${subject}&body=${body}`;
+  });
+
+  // Footer year
+  document.getElementById('foot-year').textContent = `© ${new Date().getFullYear()} Sagar Classes.`;
+</script>
+
+</body>
+</html>
